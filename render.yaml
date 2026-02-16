@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: adonai-qr-contact
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.7
+      - key: GMAIL_EMAIL
+        value: adonaielevators@gmail.com
+      - key: ADMIN_PASSWORD
+        value: admin123
+    # Set these in Render dashboard:
+    # GMAIL_PASSWORD: your-app-password-here
